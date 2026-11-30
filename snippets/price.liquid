@@ -6,6 +6,8 @@
     price             amount in cents, with optional compare_at_price (line items, custom); wins over product
   Parameters:
     size              sm | md | lg                                   (Figma: Size)
+    style             default | strong. strong shows the sale price in the text colour and the struck-through
+                      price in the light sale grey (subscribe and save); default is the other way round
     from              boolean override for the "From" prefix; defaults to product.price_varies (Figma: From)
     show_unit_price   boolean                                        (Figma: Unit price)
     show_savings      boolean, renders the Badge with "Save n%"      (Figma: Savings badge)
@@ -54,10 +56,14 @@
       assign muted_text = 'text-body-base'
       assign unit_text = 'text-body-xs'
   endcase
+  assign price_color = 'text-text'
+  assign compare_color = 'text-text-muted'
   if on_sale
-    assign price_color = 'text-sale'
-  else
-    assign price_color = 'text-text'
+    if style == 'strong'
+      assign compare_color = 'text-sale'
+    else
+      assign price_color = 'text-sale'
+    endif
   endif
   if show_savings and on_sale and savings_label == blank
     assign saved = compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round
@@ -71,7 +77,7 @@
       <span class="sr-only">{{ 'products.product.price.sale_price' | t }}</span>
       <span class="price__current {{ price_text }} {{ price_color }}">{{ price | money }}</span>
       <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>
-      <s class="price__compare-at {{ muted_text }} text-text-muted">{{ compare_at_price | money }}</s>
+      <s class="price__compare-at {{ muted_text }} {{ compare_color }}">{{ compare_at_price | money }}</s>
       {%- if show_savings %}{% render 'badge', label: savings_label, type: 'sale', style: 'subtle', size: 'sm' %}{% endif -%}
     {%- else -%}
       <span class="sr-only">{{ 'products.product.price.regular_price' | t }}</span>

@@ -61,11 +61,11 @@
   <input type="hidden" name="selling_plan" value="" form="{{ product_form_id }}" data-purchase-plan>
 
   <div hidden data-purchase-prices>
-    <template data-plan="one-time">{% render 'price', price: variant.price, compare_at_price: variant.compare_at_price, size: 'sm' %}</template>
+    <template data-plan="one-time">{% render 'price', price: variant.price, compare_at_price: variant.compare_at_price, size: 'sm', style: 'strong' %}</template>
     {%- for plan in group.selling_plans -%}
       {%- for a in variant.selling_plan_allocations -%}
         {%- if a.selling_plan.id == plan.id -%}
-          <template data-plan="{{ plan.id }}">{% render 'price', price: a.price, compare_at_price: variant.price, size: 'sm' %}</template>
+          <template data-plan="{{ plan.id }}">{% render 'price', price: a.price, compare_at_price: variant.price, size: 'sm', style: 'strong' %}</template>
         {%- endif -%}
       {%- endfor -%}
     {%- endfor -%}
