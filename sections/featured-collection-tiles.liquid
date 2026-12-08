@@ -13,7 +13,7 @@
   assign heading_id = 'FeaturedCollectionTitle-' | append: section.id
 -%}
 {%- if products.size > 0 -%}
-<section class="featured-collection-tiles py-section-lg text-balance"{% if show_heading and title != blank %} aria-labelledby="{{ heading_id }}"{% endif %}>
+<section class="featured-collection-tiles text-balance" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}"{% if show_heading and title != blank %} aria-labelledby="{{ heading_id }}"{% endif %}>
   <div class="mx-auto flex w-full max-w-page flex-col gap-3 px-page-margin">
     {%- if show_heading and title != blank or show_heading and eyebrow != blank -%}
       <div class="lg:grid lg:grid-cols-12 lg:gap-x-gutter">
@@ -63,7 +63,12 @@
       "id": "title",
       "label": "Heading",
       "default": "We create thoughtful hair and skincare powered by nature. Our formulas bring together time-honoured ingredients and modern science to nourish your skin and strengthen your hair."
-    }
+    },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "lg" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" }
   ],
   "presets": [
     {

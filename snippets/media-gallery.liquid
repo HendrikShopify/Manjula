@@ -5,9 +5,9 @@
   class          placement only
   Desktop: a square (1:1) main media, as big as the column allows but never taller than the screen, starting at the left
   edge of the page, with a 60px thumbnail column on the right, 4px gaps. No badge on the media (Hendrik, 20 Nov).
-  Mobile: Swiper carousel with carousel-indicators dots on the right (16px inset). Below lg a plain slide (0.3s). From lg
-  no slide motion: Swiper swaps the media at once (speed 0) and the new media eases from 110% and a 2px blur into focus
-  (1.25s, ease-out-quint), like the Sunset Row retail slider.
+  Mobile: Swiper carousel with a row of 80px thumbnails under it (4px gaps, 4px above and 4px at the sides), scrolling sideways when they do not fit
+  (Karishma, 8 Dec: people missed the other photos). Below lg a plain slide (0.3s). From lg
+  no slide motion: Swiper swaps the media at once (speed 0), sharp, without a zoom or blur (Karishma, 8 Dec).
   Videos autoplay muted on a loop without controls.
   JS: media-gallery.js
 {%- endcomment -%}
@@ -35,7 +35,7 @@
   aria-roledescription="carousel"
   aria-label="{{ gallery_label }}"
 >
-  <div class="flex flex-col gap-2 lg:flex-row lg:items-start lg:gap-1">
+  <div class="flex flex-col gap-1 lg:flex-row lg:items-start">
     <div class="relative w-full max-w-[100svh] min-w-0 lg:max-w-[calc(100svh-var(--spacing)*2)] lg:flex-1">
       <div class="swiper overflow-hidden" data-gallery-track tabindex="0">
         <div class="swiper-wrapper flex">
@@ -51,7 +51,7 @@
                 assign slide_loading = 'eager'
               endif
             -%}
-            <div class="swiper-slide relative w-full shrink-0 lg:[&_.media>*]:transition-[scale,filter] lg:[&_.media>*]:duration-1250 lg:[&_.media>*]:ease-out-quint motion-safe:lg:in-[.swiper-initialized]:[&:not(.swiper-slide-active)_.media>*]:scale-110 motion-safe:lg:in-[.swiper-initialized]:[&:not(.swiper-slide-active)_.media>*]:blur-2xs" data-gallery-slide data-media-id="{{ m.id }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ count }}">
+            <div class="swiper-slide relative w-full shrink-0" data-gallery-slide data-media-id="{{ m.id }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ count }}">
               {% render 'media', media: m, ratio: '1:1', sizes: sizes, loading: slide_loading, autoplay: true %}
             </div>
           {%- endfor -%}
@@ -60,7 +60,7 @@
     </div>
 
     {%- if count > 1 -%}
-      <div class="hidden shrink-0 flex-col gap-1 lg:flex" data-gallery-thumbs>
+      <div class="relative flex shrink-0 gap-1 overflow-x-auto overscroll-x-contain px-1 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:px-0" data-gallery-thumbs>
         {%- for m in media_list -%}
           {%- liquid
             assign is_selected = false
@@ -71,7 +71,6 @@
           {% render 'media-thumbnail', media: m, selected: is_selected, index: forloop.index, attributes: 'data-g-thumb' %}
         {%- endfor -%}
       </div>
-      {% render 'carousel-indicators', count: count, active: selected_index, class: 'justify-end pr-4 lg:hidden' %}
     {%- endif -%}
   </div>
 </media-gallery>

@@ -1,7 +1,8 @@
 {%- comment -%}
   Figma: Components Atoms / Media / Video (Ratio, State, Sound; Show progress, Show sound)
   media          Shopify video media. Empty plays a lorem.video placeholder clip (see `placeholder`).
-  ratio          4:5 | 9:16 | 16:9, default 4:5                   (Figma: Ratio)
+  ratio          1:1 | 4:5 | 3:4 | 2:3 | 9:16 | 4:3 | 3:2 | 16:9 | 21:9, default 4:5   (Figma: Ratio)
+  ratio_mobile   optional, same values: used below lg, and `ratio` from lg
   controls       tap | bar, default tap. tap: centre Play button, tap the video to pause (UGC cards).
                  bar: play/pause and sound buttons side by side bottom right (24px glass buttons, as the UGC
                  slider's sound button) and a 2px progress line 8px in from the edges that can be dragged; shown on hover (desktop),
@@ -18,15 +19,80 @@
 {%- endcomment -%}
 {%- liquid
   assign ratio = ratio | default: '4:5'
-  if ratio == '9:16'
-    assign ratio_class = 'aspect-[9/16]'
-    assign placeholder_size = '540x960'
-  elsif ratio == '16:9'
-    assign ratio_class = 'aspect-video'
-    assign placeholder_size = '1280x720'
-  else
-    assign ratio_class = 'aspect-[4/5]'
-    assign placeholder_size = '720x900'
+  case ratio
+    when '1:1'
+      assign ratio_class = 'aspect-square'
+      assign placeholder_size = '900x900'
+    when '3:4'
+      assign ratio_class = 'aspect-[3/4]'
+      assign placeholder_size = '720x960'
+    when '2:3'
+      assign ratio_class = 'aspect-[2/3]'
+      assign placeholder_size = '640x960'
+    when '9:16'
+      assign ratio_class = 'aspect-[9/16]'
+      assign placeholder_size = '540x960'
+    when '4:3'
+      assign ratio_class = 'aspect-[4/3]'
+      assign placeholder_size = '960x720'
+    when '3:2'
+      assign ratio_class = 'aspect-[3/2]'
+      assign placeholder_size = '1080x720'
+    when '16:9'
+      assign ratio_class = 'aspect-video'
+      assign placeholder_size = '1280x720'
+    when '21:9'
+      assign ratio_class = 'aspect-[21/9]'
+      assign placeholder_size = '1680x720'
+    else
+      assign ratio = '4:5'
+      assign ratio_class = 'aspect-[4/5]'
+      assign placeholder_size = '720x900'
+  endcase
+  if ratio_mobile != blank
+    case ratio_mobile
+      when '1:1'
+        assign mobile_class = 'aspect-square'
+      when '4:5'
+        assign mobile_class = 'aspect-[4/5]'
+      when '3:4'
+        assign mobile_class = 'aspect-[3/4]'
+      when '2:3'
+        assign mobile_class = 'aspect-[2/3]'
+      when '9:16'
+        assign mobile_class = 'aspect-[9/16]'
+      when '4:3'
+        assign mobile_class = 'aspect-[4/3]'
+      when '3:2'
+        assign mobile_class = 'aspect-[3/2]'
+      when '16:9'
+        assign mobile_class = 'aspect-video'
+      when '21:9'
+        assign mobile_class = 'aspect-[21/9]'
+    endcase
+    case ratio
+      when '1:1'
+        assign desktop_class = 'lg:aspect-square'
+      when '4:5'
+        assign desktop_class = 'lg:aspect-[4/5]'
+      when '3:4'
+        assign desktop_class = 'lg:aspect-[3/4]'
+      when '2:3'
+        assign desktop_class = 'lg:aspect-[2/3]'
+      when '9:16'
+        assign desktop_class = 'lg:aspect-[9/16]'
+      when '4:3'
+        assign desktop_class = 'lg:aspect-[4/3]'
+      when '3:2'
+        assign desktop_class = 'lg:aspect-[3/2]'
+      when '16:9'
+        assign desktop_class = 'lg:aspect-video'
+      when '21:9'
+        assign desktop_class = 'lg:aspect-[21/9]'
+    endcase
+    if mobile_class != blank and desktop_class != blank
+      assign ratio_class = mobile_class | append: ' ' | append: desktop_class
+    endif
   endif
   assign placeholder = placeholder | default: 'cat'
   assign controls = controls | default: 'tap'

@@ -8,7 +8,8 @@
  *   view; coming back into view gives the current quote a fresh interval. It pauses only for keyboard focus, not on
  *   hover: scrolling past with the mouse over the section paused it at random (Hendrik, 21 Nov).
  *   With prefers-reduced-motion it does not rotate.
- * - When the logo row scrolls sideways (mobile), the active logo is scrolled to the centre.
+ * - When the logo row scrolls sideways (mobile), the active logo is scrolled to the centre: at once on load and on
+ *   resize (the row starts with the first logo's left edge on the centre line), smoothly on every change.
  * - The first quote animates in when the section first comes into view.
  */
 class PressTabs extends CustomTabs {
@@ -32,6 +33,14 @@ class PressTabs extends CustomTabs {
             if (!this.contains(event.relatedTarget)) this.resume();
         });
         this.listen(this.list, 'touchstart', () => this.restart(), { passive: true });
+
+        // Centre the active logo straight away, so the row does not start off-centre (Karishma, 25 Nov).
+        this.centerTab(this.tabs[this.index], true);
+        this.listen(window, 'resize', () => this.centerTab(this.tabs[this.index], true));
+        // the logos load lazily, so their widths change once they arrive
+        this.list?.querySelectorAll('img').forEach((img) => {
+            if (!img.complete) this.listen(img, 'load', () => this.centerTab(this.tabs[this.index], true));
+        });
 
         this.observer?.disconnect();
         this.observer = new IntersectionObserver(
@@ -83,10 +92,10 @@ class PressTabs extends CustomTabs {
         this.restart();
     }
 
-    centerTab(tab) {
+    centerTab(tab, instant = false) {
         if (!tab || !this.list || this.list.scrollWidth <= this.list.clientWidth) return;
         const left = tab.offsetLeft - (this.list.clientWidth - tab.offsetWidth) / 2;
-        this.list.scrollTo({ left, behavior: this.reducedMotion ? 'auto' : 'smooth' });
+        this.list.scrollTo({ left, behavior: instant || this.reducedMotion ? 'auto' : 'smooth' });
     }
 
     pause() {

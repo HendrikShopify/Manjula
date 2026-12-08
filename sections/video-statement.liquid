@@ -37,12 +37,12 @@
   {%- endif -%}
   <div class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-overlay/5 to-overlay/60" aria-hidden="true"></div>
 
-  <div class="flex w-full flex-col items-center gap-6 text-center lg:gap-12">
+  <div class="flex w-full flex-col items-center gap-6 text-center lg:gap-8">
     {%- if section.settings.heading != blank -%}
       <h1 class="text-balance text-heading-2 max-lg:[&>br]:hidden lg:text-heading-1">{{ section.settings.heading | newline_to_br }}</h1>
     {%- endif -%}
     {%- if section.settings.text != blank -%}
-      <p class="max-w-140 text-balance text-body-sm lg:text-body-lg">{{ section.settings.text }}</p>
+      <p class="max-w-140 text-balance text-body-sm lg:text-body-base">{{ section.settings.text }}</p>
     {%- endif -%}
     {%- if video != blank -%}
       {%- capture open_attrs -%}data-video-statement-open aria-haspopup="dialog" aria-controls="{{ dialog_id }}"{%- endcapture -%}

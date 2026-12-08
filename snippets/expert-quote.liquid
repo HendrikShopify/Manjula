@@ -5,11 +5,12 @@
   name     e.g. Dr. Anika Sharma                              (Figma: Name)
   role     e.g. Ayurvedic Practitioner                        (Figma: Role)
   class    placement only
-  Desktop: 90x116 portrait beside the quote (body/sm), name (muted) · role in caps at the bottom.
+  Desktop: 90x116 portrait beside the quote (body/sm), name (muted) · role in caps at the bottom. A long quote grows
+  the column down (min height, not a fixed one), the portrait stays top aligned.
   Mobile: quote first, then a 56x72 portrait with name and role stacked. Renders nothing without a quote.
 {%- endcomment -%}
 {%- if quote != blank -%}
-  <figure class="expert-quote flex flex-col gap-4 text-text lg:flex-row lg:items-center lg:gap-6 {{ class }}">
+  <figure class="expert-quote flex flex-col gap-4 text-text lg:flex-row lg:items-start lg:gap-6 {{ class }}">
     <div class="order-2 flex items-center gap-3 lg:order-1 lg:contents">
       {%- if image -%}
         {{ image | image_url: width: 270 | image_tag: widths: '112, 180, 270', sizes: '(min-width: 1024px) 90px, 56px', alt: name, class: 'h-18 w-14 shrink-0 object-cover lg:h-29 lg:w-22.5', loading: 'lazy' }}
@@ -21,7 +22,7 @@
         {%- if role != blank %}<span>{{ role | escape }}</span>{% endif -%}
       </figcaption>
     </div>
-    <div class="order-1 flex flex-col lg:order-2 lg:h-29 lg:min-w-0 lg:flex-1 lg:justify-between lg:py-1">
+    <div class="order-1 flex flex-col gap-6 lg:order-2 lg:min-h-29 lg:min-w-0 lg:flex-1 lg:justify-between lg:py-1">
       <blockquote class="text-body-sm">{{ quote }}</blockquote>
       <p class="hidden items-center gap-1.5 text-label-caps-lg lg:flex">
         {%- if name != blank %}<span class="text-text-muted">{{ name | escape }}</span>{% endif -%}

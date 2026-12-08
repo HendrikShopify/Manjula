@@ -205,7 +205,7 @@
     "heading-2": {
       "size": 32,
       "weight": 400,
-      "leading": 110,
+      "leading": 95,
       "tracking": -3,
       "family": "heading"
     },

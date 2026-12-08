@@ -12,7 +12,7 @@
   assign main_media = section.settings.video | default: section.settings.image
   assign small_media = section.settings.video_small | default: section.settings.image_small
 -%}
-<section class="heritage section-shell bg-background text-balance text-text max-lg:pt-0!" data-padding-top="sm" data-padding-bottom="lg">
+<section class="heritage section-shell bg-background text-balance text-text" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
   <div class="section-breakout">
     <div data-bleed="left" style="--start-mobile: 1; --span-mobile: 4; --start: 1; --span: 7;" class="max-lg:col-[full-start/full-end]!">
       <div class="relative h-100 w-full overflow-hidden rounded-media bg-surface-alt lg:h-212.75">
@@ -52,7 +52,12 @@
     { "type": "image_picker", "id": "image_small", "label": "Small photo" },
     { "type": "video", "id": "video_small", "label": "Small video", "info": "Optional. Plays muted and looped instead of the photo; the photo is not needed then." },
     { "type": "textarea", "id": "quote", "label": "Quote" },
-    { "type": "textarea", "id": "text", "label": "Note", "default": "The oils are made in Toronto, where MANJULA was founded and where Karishma and Mamta still work together on every formulation. Two places and a few thousand years between them, held together by one recipe passed from a grandmother to a mother to a daughter." }
+    { "type": "textarea", "id": "text", "label": "Note", "default": "The oils are made in Toronto, where MANJULA was founded and where Karishma and Mamta still work together on every formulation. Two places and a few thousand years between them, held together by one recipe passed from a grandmother to a mother to a daughter." },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "none" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "sm" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "lg" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "lg" }
   ],
   "presets": [{ "name": "Heritage" }]
 }

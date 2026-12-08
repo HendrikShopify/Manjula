@@ -48,7 +48,7 @@
     endif
   endif
 -%}
-<section class="bundle-offer flex w-full flex-col gap-gutter bg-background pt-section-md pb-section-lg lg:flex-row lg:pt-0 lg:items-stretch" data-bundle-offer>
+<section class="bundle-offer flex w-full flex-col gap-gutter bg-background lg:flex-row lg:items-stretch" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}" data-bundle-offer>
   <div class="relative aspect-square w-full lg:aspect-auto lg:w-auto lg:flex-1">
     {% render 'media', media: image_left, ratio: 'fill', sizes: '(min-width: 1024px) 30vw, 100vw', class: 'absolute! inset-0 size-full' %}
   </div>
@@ -160,7 +160,12 @@
     { "type": "text", "id": "note_link_label", "label": "Note link label", "default": "Try all three essentials oils in discovery size" },
     { "type": "url", "id": "note_link_url", "label": "Note link" },
     { "type": "image_picker", "id": "image_left", "label": "Image left", "info": "Also the image on mobile." },
-    { "type": "image_picker", "id": "image_right", "label": "Image right", "info": "Desktop only." }
+    { "type": "image_picker", "id": "image_right", "label": "Image right", "info": "Desktop only." },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "none" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "lg" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "lg" }
   ],
   "presets": [
     { "name": "Bundle offer" }

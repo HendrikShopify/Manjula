@@ -18,7 +18,7 @@
   assign message_field = 'contact[' | append: message_label | append: ']'
   assign contacts = section.blocks | where: 'type', 'contact'
 -%}
-<div class="main-contact section-shell bg-background text-text" data-padding-top="md" data-padding-bottom="lg">
+<div class="main-contact section-shell bg-background text-text" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
   <div class="mx-auto grid w-full max-w-page gap-y-10 px-page-margin lg:grid-cols-12 lg:gap-x-gutter">
     {%- if section.settings.heading != blank -%}
       <h1 class="text-heading-2 lg:text-heading-1 lg:col-span-5 lg:col-start-4">{{ section.settings.heading }}</h1>
@@ -79,7 +79,12 @@
   "name": "Contact",
   "tag": "section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact us for help" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact us for help" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "lg" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "lg" }
   ],
   "blocks": [
     {

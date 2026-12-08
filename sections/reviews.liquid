@@ -30,7 +30,7 @@
   assign write_attributes = 'data-reviews-write data-drawer-trigger="' | append: form_drawer_id | append: '" aria-controls="' | append: form_drawer_id | append: '" aria-expanded="false"'
 -%}
 
-<product-reviews class="block bg-background py-section-md" id="reviews">
+<product-reviews class="block bg-background" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}" id="reviews">
   {% render 'reviews__templates' %}
   {%- comment -%}
     Figma (Manjula): Reviews 535:15834, PDP / Face oil 2526:26027, mobile 2526:26038. From lg a 12-column grid: Rating summary
@@ -192,7 +192,12 @@
       "id": "recommend_label",
       "label": "Recommend label",
       "default": "Would recommend this product."
-    }
+    },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" }
   ],
   "presets": [
     {

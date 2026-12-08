@@ -14,7 +14,7 @@
 -%}
 <section class="approach flex flex-col bg-background text-text">
   {%- if section.settings.label != blank or section.settings.text != blank -%}
-    <div class="section-breakout py-section-md lg:pb-section-sm">
+    <div class="section-breakout" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
       <div class="relative flex flex-col gap-5 p-3 lg:p-4" style="--start-mobile: 1; --span-mobile: 4; --start: 5; --span: 8;">
         {% render 'bracket', side: 'left', size: 'md' %}
         {% render 'eyebrow', label: section.settings.label, size: 'lg' %}
@@ -43,7 +43,12 @@
     { "type": "textarea", "id": "text", "label": "Statement", "default": "In Ayurveda, oiling has never been a quick fix. It's a daily act of care, passed from mother to daughter, that asks for nothing more than a few minutes. We believe that's still the best way to look after your skin and hair: gently, consistently, and for the long run." },
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "Runs edge to edge. Upload it uncropped; set a focal point in Files to keep the subject in view." },
     { "type": "video", "id": "video", "label": "Video", "info": "Optional. Plays muted and looped instead of the photo; the photo is not needed then." },
-    { "type": "image_picker", "id": "mobile_image", "label": "Mobile photo", "info": "Optional. Shown on mobile instead of the photo." }
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile photo", "info": "Optional. Shown on mobile instead of the photo." },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "sm" }
   ],
   "presets": [{ "name": "Approach" }]
 }

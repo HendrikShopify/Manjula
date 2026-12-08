@@ -36,7 +36,7 @@
 {%- comment -%} <product-info> has no script: every product has one variant. product-form.js and purchase-options.js use it as the scope of the buy part. {%- endcomment -%}
 <product-info
   id="MainProduct-{{ section.id }}"
-  class="block bg-background pb-section-md"
+  class="block bg-background" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}"
   data-product-id="{{ product.id }}"
 >
   <div class="mx-auto flex w-full max-w-page flex-col lg:flex-row lg:items-start lg:gap-10 lg:pr-page-margin lg:pl-1">
@@ -108,7 +108,12 @@
     { "type": "image_picker", "id": "expert_image", "label": "Portrait" },
     { "type": "textarea", "id": "expert_quote", "label": "Quote" },
     { "type": "text", "id": "expert_name", "label": "Name" },
-    { "type": "text", "id": "expert_role", "label": "Role" }
+    { "type": "text", "id": "expert_role", "label": "Role" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "none" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "none" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" }
   ],
   "blocks": [
     {

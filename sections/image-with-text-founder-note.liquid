@@ -17,7 +17,7 @@
   assign signature = section.settings.signature
   assign name = section.settings.name
 -%}
-<div class="image-with-text-founder-note mx-auto flex w-full max-w-page flex-col px-page-margin py-section-md lg:flex-row lg:items-start lg:justify-center lg:gap-2">
+<div class="image-with-text-founder-note mx-auto flex w-full max-w-page flex-col px-page-margin lg:flex-row lg:items-start lg:justify-center lg:gap-2" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
   {% render 'media', media: image, ratio: 'fill', sizes: '(min-width: 1024px) 405px, 100vw', class: 'h-89.5 w-full lg:h-129 lg:w-101.25 lg:shrink-0' %}
   <div class="relative -mt-25 ml-9.5 flex flex-col gap-10 bg-surface p-8 text-text lg:mt-0 lg:ml-0 lg:h-129 lg:w-101.25 lg:shrink-0 lg:justify-between lg:gap-6 lg:p-6">
     {%- if label != blank -%}
@@ -53,7 +53,12 @@
       "default": "<p>I've had eczema since infancy, so I've always been careful about what goes on my skin. I wanted Kumkumadi, the classical Ayurvedic brightening oil, but the traditional recipe was too rich for skin like mine.</p><p>So we rebuilt it. My mother, an Ayurvedic practitioner, and a team of Canadian chemists kept what made it work and removed what my skin couldn't take.</p><p>I made it for myself. Now it belongs to whoever needs it.</p>"
     },
     { "type": "image_picker", "id": "signature", "label": "Signature", "info": "Empty uses the drawn signature" },
-    { "type": "text", "id": "name", "label": "Name", "default": "Founder MANJULA" }
+    { "type": "text", "id": "name", "label": "Name", "default": "Founder MANJULA" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" }
   ],
   "presets": [{ "name": "Image with text: Founder" }]
 }

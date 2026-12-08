@@ -20,7 +20,7 @@
   assign link_label = section.settings.link_label
 -%}
 {%- if items.size > 0 -%}
-<section class="press-grid mx-auto text-balance flex w-full max-w-page flex-col items-center gap-5 bg-background px-page-margin pb-section-md text-text">
+<section class="press-grid mx-auto text-balance flex w-full max-w-page flex-col items-center gap-5 bg-background px-page-margin text-text" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
   {%- if section.settings.heading != blank -%}
     <h2 class="text-heading-4 text-center">{{ section.settings.heading }}</h2>
   {%- endif -%}
@@ -72,7 +72,12 @@
       "limit": 12,
       "info": "Leave empty to show every press item"
     },
-    { "type": "text", "id": "link_label", "label": "Article link label", "default": "Read article" }
+    { "type": "text", "id": "link_label", "label": "Article link label", "default": "Read article" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "none" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "none" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" }
   ],
   "presets": [{ "name": "Press grid" }]
 }

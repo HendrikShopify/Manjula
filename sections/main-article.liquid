@@ -16,7 +16,7 @@
   assign card_sizes = '(min-width: 1728px) 541px, (min-width: 1024px) 33vw, 100vw'
 -%}
 <script src="{{ 'article-share.js' | asset_url }}" defer="defer"></script>
-<article class="mx-auto w-full max-w-page px-page-margin pt-8 pb-12 lg:pt-12 lg:pb-20 flex flex-col items-center gap-8 lg:gap-12">
+<article class="mx-auto w-full max-w-page px-page-margin flex flex-col items-center gap-8 lg:gap-12" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
   <header class="flex w-full max-w-prose-width flex-col gap-5">
     {% render 'breadcrumbs', style: 'back' %}
     {% render 'article-meta', article: article, show_author: true %}
@@ -58,3 +58,16 @@
 <script type="application/ld+json">
   {{ article | structured_data }}
 </script>
+
+{% schema %}
+{
+  "name": "404 page",
+  "settings": [
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "sm" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "sm" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" }
+  ]
+}
+{% endschema %}

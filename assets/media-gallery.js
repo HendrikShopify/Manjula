@@ -2,7 +2,8 @@
   Swiper (swiper-bundle.min.js, loaded in theme.liquid) drives both tracks.
   <media-gallery data-count data-selected>  PDP gallery (snippets/media-gallery.liquid)
     [data-gallery-track]   Swiper container (.swiper > .swiper-wrapper > [data-gallery-slide].swiper-slide), one slide per media
-    [data-g-thumb]         thumbnails (desktop), [data-carousel-to] dots
+    [data-g-thumb]         thumbnails (a row under the image on mobile, a column from lg); [data-gallery-thumbs] their
+                           wrapper, scrolled so the active thumbnail is in view on mobile; [data-carousel-to] dots
   <media-lightbox>  used by the Reviews section (snippets/media-lightbox.liquid)
     <dialog> with [data-lightbox-track] (Swiper, created on first open), [data-lightbox-prev|next|close], [data-lightbox-current]
     open(index) / close() / setItems([{ type: 'photo'|'video', src, poster }]) for dynamic lightboxes (reviews; template[data-lightbox-photo|video]). Video slides use native controls and do not zoom. Click the image to zoom (2.5x at the click point), drag to pan while zoomed, click again to zoom out; swiping is off while zoomed.
@@ -28,6 +29,7 @@
         init() {
           this.track = this.$('[data-gallery-track]');
           this.thumbs = [...this.$$('[data-g-thumb]')];
+          this.thumbRow = this.$('[data-gallery-thumbs]');
           this.count = Number(this.dataset.count) || 0;
           this.index = Number(this.dataset.selected) || 1;
           if (!this.track) return;
@@ -55,8 +57,8 @@
         }
 
         createSwiper() {
-          // Mobile: a plain slide. From lg no slide: the media swaps at once (speed 0) and the new media eases out of
-          // a zoom and blur into focus (lg slide classes in media-gallery.liquid).
+          // Mobile: a plain slide. From lg no slide: the media swaps at once (speed 0), sharp, without a zoom or blur
+          // (Karishma, 8 Dec).
           this.swiper = new Swiper(this.track, {
             slidesPerView: 1,
             speed: mediaReducedMotion() ? 0 : 300,
@@ -80,6 +82,12 @@
         sync() {
           this.thumbs.forEach((thumb) => thumb.setAttribute('aria-current', String(Number(thumb.dataset.thumbIndex) === this.index)));
           syncIndicators(this, this.index);
+          // Mobile row: keep the active thumbnail in view (only the row scrolls, never the page).
+          const row = this.thumbRow;
+          const active = this.thumbs[this.index - 1];
+          if (row && active && row.scrollWidth > row.clientWidth) {
+            row.scrollTo({ left: active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2, behavior: mediaReducedMotion() ? 'auto' : 'smooth' });
+          }
         }
       }
     );

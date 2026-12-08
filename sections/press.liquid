@@ -26,8 +26,8 @@
   assign id = 'Press-' | append: section.id
 -%}
 {%- if items.size > 0 -%}
-  <section class="press bg-background pb-section-md lg:pt-section-md" data-press>
-    <press-tabs class="mx-auto flex max-w-page flex-col items-center gap-10 py-8 lg:px-page-margin" data-interval="3000">
+  <section class="press bg-background" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}" data-press>
+    <press-tabs class="mx-auto flex max-w-page flex-col items-center gap-10 lg:px-page-margin" data-interval="3000">
       <div class="grid w-full max-w-175">
         {%- for item in items -%}
           {%- liquid
@@ -43,7 +43,7 @@
           -%}
           <div
             id="{{ panel_id }}"
-            class="group/panel col-start-1 row-start-1 flex flex-col items-center justify-center gap-6 px-3 py-6 text-center text-text lg:gap-8 lg:px-8"
+            class="group/panel col-start-1 row-start-1 flex flex-col items-center justify-center gap-6 px-3 text-center text-text lg:gap-8 lg:px-8"
             role="tabpanel"
             aria-labelledby="{{ tab_id }}"
             data-tab-panel
@@ -113,7 +113,12 @@
       "metaobject_type": "press_item",
       "limit": 8,
       "info": "Pick entries from Content > Metaobjects > Press item. With none picked, every entry shows."
-    }
+    },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "none" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" }
   ],
   "presets": [
     { "name": "Press quotes" }

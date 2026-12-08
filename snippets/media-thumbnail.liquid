@@ -2,7 +2,7 @@
   Figma: Components Atoms / Media thumbnail
   media      Shopify media object
   selected   boolean, marks the media currently shown            (Figma: State=Selected)
-  size       md | sm, 60px (gallery, Manjula) or 56px (lightbox)
+  size       md | sm. md: 80px on mobile, 60px from lg (gallery, Manjula); sm: 56px (lightbox)
   index      1-based position, feeds data-thumb-index and the label
   attributes extra JS hooks, e.g. 'data-media-thumb'
   class      placement only
@@ -13,7 +13,7 @@
   if size == 'sm'
     assign dim = 'size-14'
   else
-    assign dim = 'size-15'
+    assign dim = 'size-20 lg:size-15'
   endif
   assign label = 'products.product.media.show_media' | t: index: index
   assign type = media.media_type | default: 'image'
@@ -27,7 +27,7 @@
   {%- if attributes %} {{ attributes }}{% endif -%}
 >
   {%- if media.preview_image != blank -%}
-    {{ media.preview_image | image_url: width: 200 | image_tag: widths: '100, 144, 200', sizes: '72px', alt: '', class: 'size-full object-cover', loading: 'lazy' }}
+    {{ media.preview_image | image_url: width: 200 | image_tag: widths: '100, 144, 200', sizes: '(min-width: 1024px) 72px, 80px', alt: '', class: 'size-full object-cover', loading: 'lazy' }}
   {%- endif -%}
   {%- if type != 'image' and type != 'placeholder' -%}
     <span class="absolute h-2 w-[7px] text-surface-alt [&>svg]:size-full" aria-hidden="true">{{ 'icon__play-solid.svg' | inline_asset_content }}</span>

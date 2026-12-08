@@ -1,0 +1,65 @@
+{%- comment -%}
+  Announcement bar (Karishma, 1 Dec: "a small bar at the bottom of the site, free shipping on every page").
+  Built in the theme without a Figma frame (Hendrik, 8 Dec). Lives in the header group above the header (Hendrik, 8 Dec),
+  so it shows on every page: a thin bar at the top of the page, always 32px (full-screen sections subtract it: --announcement-height in
+  tailwind.input.css); a long message wraps to two lines inside it (no truncate, it clipped the trimmed caps in Safari), dark background, light text, label/caps-sm, centred.
+  It scrolls away with the page; the sticky header stays. A transparent header starts below it.
+  Messages are blocks (text, optional link). One message stands still; with more, they rotate one by one
+  (announcement-bar.js): each shows for the Rotation speed, then moves up and out while the next comes in from below
+  (fade plus 32px slide; the bar clips them, the text itself never clips). Rotation pauses while the bar is
+  hovered or has keyboard focus; with reduced motion the messages swap without the fade.
+  JS: announcement-bar.js, hooks data-announcement-message.
+{%- endcomment -%}
+{%- liquid
+  assign messages = section.blocks | where: 'type', 'message'
+-%}
+{%- if messages.size > 0 -%}
+  <announcement-bar
+    class="relative z-30 grid h-8 items-center overflow-hidden bg-text px-page-margin text-center text-background"
+    role="region"
+    aria-label="{{ 'sections.announcement_bar.label' | t | escape }}"
+    data-interval="{{ section.settings.interval | times: 1000 }}"
+    {{ section.shopify_attributes }}
+  >
+    {%- for block in messages -%}
+      <p
+        class="col-start-1 row-start-1 text-balance text-label-caps-sm transition-[opacity,translate,visibility] duration-500 ease-out-quint data-hidden:invisible data-hidden:translate-y-8 data-hidden:opacity-0 data-leaving:data-hidden:-translate-y-8 motion-reduce:transition-none"
+        {% unless forloop.first %}data-hidden aria-hidden="true"{% endunless %}
+        data-announcement-message
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" class="underline-offset-2 hover:underline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-focus"{% unless forloop.first %} tabindex="-1"{% endunless %}>{{ block.settings.text | escape }}</a>
+        {%- else -%}
+          {{ block.settings.text | escape }}
+        {%- endif -%}
+      </p>
+    {%- endfor -%}
+  </announcement-bar>
+  {%- if messages.size > 1 -%}
+    <script src="{{ 'announcement-bar.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "tag": "div",
+  "class": "announcement-bar-section",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "range", "id": "interval", "label": "Rotation speed", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 4, "info": "Time each message shows when there is more than one" }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping on all orders", "info": "Keep it short, about 40 characters, so it fits on one line on phones" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Announcement bar", "blocks": [{ "type": "message" }] }]
+}
+{% endschema %}

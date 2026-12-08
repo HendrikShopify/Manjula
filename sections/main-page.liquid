@@ -6,7 +6,7 @@
   No breadcrumbs in the design.
 {%- endcomment -%}
 {%- assign subtitle = page.metafields.custom.subtitle -%}
-<div class="mx-auto flex w-full max-w-page flex-col gap-8 px-page-margin py-section-md lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-gutter lg:gap-y-0 lg:pt-section-sm">
+<div class="mx-auto flex w-full max-w-page flex-col gap-8 px-page-margin lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-gutter lg:gap-y-0" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
   <header class="flex flex-col gap-4 lg:col-span-4">
     <h1 class="text-heading-1 lg:text-display-2 text-text">{{ page.title | escape }}</h1>
     {%- if subtitle != blank -%}
@@ -20,6 +20,12 @@
 {
   "name": "Main page",
   "tag": "section",
-  "settings": []
+  "settings": [
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "sm" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" }
+  ]
 }
 {% endschema %}

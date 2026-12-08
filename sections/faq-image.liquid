@@ -3,7 +3,8 @@
   Own section: one section per layout, no layout select.
   Desktop: a 240px photo in columns 1 to 3; title (max 541px) and the accordion (max 496px) from column 4, 40px apart.
   Mobile: photo, title, accordion stacked. Answers are body/sm in Text muted.
-  Questions: the product's FAQs first (product.metafields.custom.faqs, FAQ metaobjects: question, answer), then any
+  Questions: the product's FAQs first (product.metafields.custom.faqs, FAQ metaobjects: question, answer), then the
+  FAQ entries picked in the Questions setting (for pages without a product, like Subscription), then any
   Question blocks (general questions that every product page shares; a block without question or answer is
   left out). Nothing to ask means no accordion.
   Photo: the Photo setting.
@@ -11,14 +12,15 @@
 {%- liquid
   assign questions = section.blocks | where: 'type', 'question'
   assign product_faqs = product.metafields.custom.faqs.value
-  assign faq_count = product_faqs.count | default: 0
+  assign picked_faqs = section.settings.questions
+  assign faq_count = product_faqs.count | default: 0 | plus: picked_faqs.size
   for block in questions
     if block.settings.question != blank and block.settings.answer != blank
       assign faq_count = faq_count | plus: 1
     endif
   endfor
 -%}
-<div class="faq-image mx-auto flex w-full max-w-page flex-col gap-10 bg-background px-page-margin pt-section-md pb-section-lg lg:grid lg:grid-cols-12 lg:gap-x-gutter lg:gap-y-0">
+<div class="faq-image mx-auto flex w-full max-w-page flex-col gap-10 bg-background px-page-margin lg:grid lg:grid-cols-12 lg:gap-x-gutter lg:gap-y-0" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
   {%- if section.settings.image != blank -%}
     {% render 'media', media: section.settings.image, ratio: '1:1', sizes: '240px', class: 'w-60 lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:self-start' %}
   {%- endif -%}
@@ -30,6 +32,10 @@
     {%- assign faq_group = 'faq-' | append: section.id -%}
     {%- capture faq_items -%}
       {%- for faq in product_faqs -%}
+        {%- capture answer -%}<div class="rte text-body-sm text-text-muted [&_p+p]:mt-5">{{ faq.answer | metafield_tag }}</div>{%- endcapture -%}
+        {% render 'accordion-item', title: faq.question.value, content: answer, icon: 'plus', name: faq_group %}
+      {%- endfor -%}
+      {%- for faq in picked_faqs -%}
         {%- capture answer -%}<div class="rte text-body-sm text-text-muted [&_p+p]:mt-5">{{ faq.answer | metafield_tag }}</div>{%- endcapture -%}
         {% render 'accordion-item', title: faq.question.value, content: answer, icon: 'plus', name: faq_group %}
       {%- endfor -%}
@@ -51,7 +57,20 @@
   "tag": "section",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Photo" },
-    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Questions\nand answers" }
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Questions\nand answers" },
+    {
+      "type": "metaobject_list",
+      "id": "questions",
+      "label": "Questions",
+      "metaobject_type": "faq",
+      "limit": 20,
+      "info": "Pick FAQ entries from Content > Metaobjects > FAQ. On a product page they show after the product's own FAQs."
+    },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "lg" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "lg" }
   ],
   "blocks": [
     {

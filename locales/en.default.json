@@ -522,6 +522,9 @@
         "press": {
             "read_article": "Read article"
         },
+        "announcement_bar": {
+            "label": "Announcement"
+        },
         "video_statement": {
             "play": "Play video",
             "close": "Close video"

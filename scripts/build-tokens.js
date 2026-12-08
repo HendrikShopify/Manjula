@@ -51,14 +51,20 @@ for (const k of ['gutter', 'page-margin', 'section-sm', 'section-md', 'section-l
 out.push('  --container-prose-width: var(--prose-width);');
 out.push('}\n');
 
-// --- section shell: padding modes (Figma Padding top / Padding bottom)
-out.push('/* Section padding modes. Set data-padding-top / data-padding-bottom on the section shell. */');
-for (const side of ['top', 'bottom']) {
-  for (const [mode, ref] of Object.entries(t.sectionPadding)) {
-    const val = ref === 0 ? '0' : `var(--${ref})`;
-    out.push(`.section-shell[data-padding-${side}="${mode}"] { padding-${side}: ${val}; }`);
+// --- section padding (Figma Padding top / Padding bottom): four settings per section, None / Small / Medium / Large.
+// data-pt / data-pb below lg (the tokens give the mobile and tablet values), data-pt-lg / data-pb-lg from lg.
+out.push('/* Section padding. Set data-pt / data-pb (below lg) and data-pt-lg / data-pb-lg (from lg) on the section element. */');
+const padRules = (suffix) => {
+  const rows = [];
+  for (const [attr, side] of [['pt', 'top'], ['pb', 'bottom']]) {
+    for (const [mode, ref] of Object.entries(t.sectionPadding)) {
+      rows.push(`[data-${attr}${suffix}="${mode}"] { padding-${side}: ${ref === 0 ? '0' : `var(--${ref})`}; }`);
+    }
   }
-}
+  return rows;
+};
+out.push(...padRules(''));
+out.push(`@media (min-width: ${px(L.breakpoints.Desktop)}) {\n${padRules('-lg').map((r) => '  ' + r).join('\n')}\n}`);
 out.push('');
 
 // --- grid

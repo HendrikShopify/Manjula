@@ -1,7 +1,8 @@
 {%- comment -%}
   Figma: Components Atoms / Media
   media       Shopify media object (image, video, external_video, model) or a plain image object
-  ratio       1:1 | 4:5 | 3:4 | 2:3 | 4:3 | 3:2 | 16:9 | 21:9 | natural      (Figma: Ratio)
+  ratio       1:1 | 4:5 | 3:4 | 2:3 | 9:16 | 4:3 | 3:2 | 16:9 | 21:9 | natural      (Figma: Ratio)
+  ratio_mobile  optional, one of the fixed ratios: used below lg, and `ratio` (also fixed) from lg
               fill: no ratio, fills its parent (full-bleed backgrounds; the parent sets the size)
   sizes       the sizes attribute; the parent owns the layout so it passes this. Required for images.
   loading     lazy (default) | eager                 eager only for the first media in the viewport
@@ -29,6 +30,8 @@
       assign ratio_class = 'aspect-[3/4]'
     when '2:3'
       assign ratio_class = 'aspect-[2/3]'
+    when '9:16'
+      assign ratio_class = 'aspect-[9/16]'
     when '4:3'
       assign ratio_class = 'aspect-[4/3]'
     when '3:2'
@@ -40,6 +43,51 @@
     else
       assign ratio_class = ''
   endcase
+  if ratio_mobile != blank
+    case ratio_mobile
+      when '1:1'
+        assign mobile_class = 'aspect-square'
+      when '4:5'
+        assign mobile_class = 'aspect-[4/5]'
+      when '3:4'
+        assign mobile_class = 'aspect-[3/4]'
+      when '2:3'
+        assign mobile_class = 'aspect-[2/3]'
+      when '9:16'
+        assign mobile_class = 'aspect-[9/16]'
+      when '4:3'
+        assign mobile_class = 'aspect-[4/3]'
+      when '3:2'
+        assign mobile_class = 'aspect-[3/2]'
+      when '16:9'
+        assign mobile_class = 'aspect-video'
+      when '21:9'
+        assign mobile_class = 'aspect-[21/9]'
+    endcase
+    case ratio
+      when '1:1'
+        assign desktop_class = 'lg:aspect-square'
+      when '4:5'
+        assign desktop_class = 'lg:aspect-[4/5]'
+      when '3:4'
+        assign desktop_class = 'lg:aspect-[3/4]'
+      when '2:3'
+        assign desktop_class = 'lg:aspect-[2/3]'
+      when '9:16'
+        assign desktop_class = 'lg:aspect-[9/16]'
+      when '4:3'
+        assign desktop_class = 'lg:aspect-[4/3]'
+      when '3:2'
+        assign desktop_class = 'lg:aspect-[3/2]'
+      when '16:9'
+        assign desktop_class = 'lg:aspect-video'
+      when '21:9'
+        assign desktop_class = 'lg:aspect-[21/9]'
+    endcase
+    if mobile_class != blank and desktop_class != blank
+      assign ratio_class = mobile_class | append: ' ' | append: desktop_class
+    endif
+  endif
   if fit == 'contain'
     assign fit_class = 'object-contain'
   else

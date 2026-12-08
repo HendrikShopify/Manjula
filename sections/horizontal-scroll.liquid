@@ -20,7 +20,7 @@
 {%- endcomment -%}
 {%- assign steps = section.blocks | where: 'type', 'step' -%}
 <script src="{{ 'horizontal-scroll.js' | asset_url }}" defer="defer"></script>
-<horizontal-scroll class="horizontal-scroll group/hs relative block bg-background pt-section-md text-text max-lg:pb-section-md">
+<horizontal-scroll class="horizontal-scroll group/hs relative block bg-background text-text" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
   <div class="relative" data-horizontal-scroll-pin>
     <div class="swiper relative overflow-x-clip px-page-margin [scrollbar-width:none] lg:sticky lg:overflow-x-auto lg:px-0 lg:top-0 lg:h-225 lg:[--spacing:calc(100svh/225)]" data-horizontal-scroll-viewport>
       <ol class="swiper-wrapper flex lg:relative lg:isolate lg:block lg:h-225 lg:w-861.75" role="list" data-horizontal-scroll-track>
@@ -98,6 +98,13 @@
 
 {% schema %}
 {
+  "settings": [
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "none" }
+  ],
   "name": "Horizontal scroll",
   "tag": "section",
   "max_blocks": 4,

@@ -19,7 +19,7 @@
     endif
   endfor
 -%}
-<div class="trial-results mx-auto flex w-full max-w-page flex-col gap-6 bg-background px-page-margin py-section-md lg:grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-gutter lg:gap-y-0">
+<div class="trial-results mx-auto flex w-full max-w-page flex-col gap-6 bg-background px-page-margin lg:grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-gutter lg:gap-y-0" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
   <div class="flex flex-col gap-6 text-text lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:gap-10 lg:pr-6">
     {%- if section.settings.heading != blank -%}
       <h2 class="text-heading-2 lg:text-heading-1">{{ section.settings.heading }}</h2>
@@ -74,7 +74,12 @@
     { "type": "image_picker", "id": "before_image", "label": "Before image" },
     { "type": "image_picker", "id": "after_image", "label": "After image" },
     { "type": "checkbox", "id": "show_labels", "label": "Show labels", "default": true },
-    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer" }
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "sm" }
   ],
   "blocks": [
     {

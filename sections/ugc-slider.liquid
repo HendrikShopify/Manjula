@@ -38,7 +38,7 @@
     assign slides = '1,2,3,4,5' | split: ','
   endif
 -%}
-<section class="ugc-slider overflow-hidden bg-background py-section-md" aria-labelledby="{{ heading_id }}">
+<section class="ugc-slider overflow-hidden bg-background" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}" aria-labelledby="{{ heading_id }}">
   <script src="{{ 'ugc-slider.js' | asset_url }}" defer="defer"></script>
   <ugc-slider class="group/ugc flex flex-col gap-5 lg:gap-8">
     <div class="mx-auto flex w-full max-w-page items-end justify-between gap-6 px-page-margin" data-ugc-edge>
@@ -125,7 +125,12 @@
       "metaobject_type": "ugc_video",
       "limit": 12,
       "info": "Empty shows all UGC videos. Each video can link a product, shown in the card under it."
-    }
+    },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" }
   ],
   "presets": [
     {

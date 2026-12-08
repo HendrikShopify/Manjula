@@ -13,7 +13,7 @@
   assign right_top = section.settings.right_top | newline_to_br | split: '<br />'
   assign right_bottom = section.settings.right_bottom | newline_to_br | split: '<br />'
 -%}
-<div class="comparison-composition section-breakout bg-background py-section-md">
+<div class="comparison-composition section-breakout bg-background" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
   <div class="relative max-lg:hidden" data-bleed="left" style="--start: 1; --span: 4;">
     {% render 'media', media: section.settings.media, ratio: 'fill', sizes: '485px', class: 'absolute! inset-0 size-full' %}
   </div>
@@ -106,7 +106,12 @@
     { "type": "text", "id": "right_sub", "label": "Sub line" },
     { "type": "range", "id": "right_share", "label": "Plant oil share", "min": 1, "max": 100, "step": 1, "unit": "%", "default": 76 },
     { "type": "textarea", "id": "right_top", "label": "Included (checked)", "info": "One per line" },
-    { "type": "textarea", "id": "right_bottom", "label": "Minor", "info": "One per line" }
+    { "type": "textarea", "id": "right_bottom", "label": "Minor", "info": "One per line" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" }
   ],
   "presets": [{ "name": "Comparison composition" }]
 }

@@ -3,7 +3,7 @@
   Own section (one section per layout). Centred Sabon quote (max 477px; serif/lg on mobile, serif/display from lg),
   a 140x180 portrait and a two-line author (name, then role), body/sm.
 {%- endcomment -%}
-<section class="testimonial-quote mx-auto flex w-full max-w-page flex-col items-center gap-12 bg-background px-page-margin py-section-md text-center text-text lg:gap-15">
+<section class="testimonial-quote mx-auto flex w-full max-w-page flex-col items-center gap-12 bg-background px-page-margin text-center text-text lg:gap-15" data-pt="{{ section.settings.padding_top_mobile }}" data-pt-lg="{{ section.settings.padding_top_desktop }}" data-pb="{{ section.settings.padding_bottom_mobile }}" data-pb-lg="{{ section.settings.padding_bottom_desktop }}">
   {%- if section.settings.quote != blank -%}
     <blockquote class="max-w-119.25 text-serif-lg lg:text-serif-display">{{ section.settings.quote }}</blockquote>
   {%- endif -%}
@@ -27,7 +27,12 @@
     { "type": "textarea", "id": "quote", "label": "Quote" },
     { "type": "image_picker", "id": "image", "label": "Portrait" },
     { "type": "text", "id": "author", "label": "Name" },
-    { "type": "text", "id": "role", "label": "Role", "info": "For example: Face Oil subscriber" }
+    { "type": "text", "id": "role", "label": "Role", "info": "For example: Face Oil subscriber" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "select", "id": "padding_top_mobile", "label": "Top padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_top_desktop", "label": "Top padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" },
+    { "type": "select", "id": "padding_bottom_desktop", "label": "Bottom padding (desktop)", "options": [{ "value": "none", "label": "None" }, { "value": "sm", "label": "Small" }, { "value": "md", "label": "Medium" }, { "value": "lg", "label": "Large" }], "default": "md" }
   ],
   "presets": [{ "name": "Testimonial: Quote" }]
 }

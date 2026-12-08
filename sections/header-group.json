@@ -8,14 +8,32 @@
  * ------------------------------------------------------------
  */
 {
-    "name": "Header group",
-    "type": "header",
-    "sections": {
-        "header": {
-            "type": "header"
+  "name": "Header group",
+  "type": "header",
+  "sections": {
+    "announcement_bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "text": "Free shipping on all orders"
+          }
         }
+      },
+      "block_order": [
+        "message_1"
+      ],
+      "settings": {
+        "interval": 4
+      }
     },
-    "order": [
-        "header"
-    ]
+    "header": {
+      "type": "header"
+    }
+  },
+  "order": [
+    "announcement_bar",
+    "header"
+  ]
 }

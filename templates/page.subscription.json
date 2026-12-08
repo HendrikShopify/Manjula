@@ -95,8 +95,9 @@
       }
     },
     "faq": {
-      "type": "faq-offset",
+      "type": "faq-image",
       "settings": {
+        "image": "shopify://shop_images/natural-haircare_a1621b26-1af1-4c7b-875a-69312104c39e.png",
         "heading": "Frequently Asked Questions",
         "questions": [
           "subscription-how",

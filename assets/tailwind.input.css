@@ -8,6 +8,15 @@
     --font-secondary: var(--font-heading);
 }
 
+/* Announcement bar (sections/announcement-bar.liquid, 32px): full-screen sections are 100svh minus the bar while it is on
+   the page, so the first screen still ends at the bottom of the screen (Hendrik, 8 Dec). CSS only, no JS. */
+:root {
+    --announcement-height: 0px;
+}
+:root:has(announcement-bar) {
+    --announcement-height: calc(var(--spacing) * 8);
+}
+
 /* Manjula has square corners everywhere (Hendrik, 19 Nov): the Tailwind radius scale is 0. rounded-full (dots) stays. */
 @theme {
     --radius-xs: 0px;

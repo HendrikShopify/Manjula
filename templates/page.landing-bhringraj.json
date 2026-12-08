@@ -84,8 +84,10 @@
           "cp24",
           "coveteur"
         ],
-        "padding_top": "md",
-        "padding_bottom": "md"
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "glance": {
@@ -215,8 +217,10 @@
       },
       "settings": {
         "right_first_mobile": false,
-        "padding_top": "md",
-        "padding_bottom": "md"
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "what": {
@@ -335,8 +339,10 @@
       },
       "settings": {
         "right_first_mobile": true,
-        "padding_top": "md",
-        "padding_bottom": "md"
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "how": {
@@ -574,8 +580,10 @@
         "tab_42"
       ],
       "settings": {
-        "padding_top": "md",
-        "padding_bottom": "md"
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "faq": {
@@ -691,8 +699,10 @@
       },
       "settings": {
         "right_first_mobile": false,
-        "padding_top": "md",
-        "padding_bottom": "md"
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "product": {
@@ -809,8 +819,10 @@
       },
       "settings": {
         "right_first_mobile": false,
-        "padding_top": "md",
-        "padding_bottom": "md"
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     }
   },

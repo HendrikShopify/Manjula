@@ -73,6 +73,7 @@
     "products": {
       "type": "featured-collection-tiles",
       "settings": {
+        "padding_top_desktop": "lg",
         "products": [
           "hair-oil",
           "face-oil",

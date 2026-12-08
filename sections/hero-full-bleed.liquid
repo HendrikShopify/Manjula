@@ -1,6 +1,6 @@
 {%- comment -%}
   Figma: Sections / Hero full-bleed (252:14500; Templates FINAL Home 2526:25943, mobile 2526:25953)
-  One screen tall (h-svh). Photo or video with a 10% Ink scrim, bottom copy row (headline over 7 columns,
+  One screen tall: 100svh minus the announcement bar when it is on the page (--announcement-height). Photo or video with a 10% Ink scrim, bottom copy row (headline over 7 columns,
   Inverse button over 5), quote marquee of Review ticker items fed by Review blocks. Pair with the Tone=Inverse header.
   Video (optional) plays muted, looped and inline instead of the image; the image is then the poster.
   No parallax: the photos stay still (Hendrik, 23 Nov; the <paralax-img> effect was removed site wide).
@@ -15,7 +15,7 @@
   assign button_label = section.settings.button_label
   assign reviews = section.blocks | where: 'type', 'review'
 -%}
-<section class="relative isolate flex h-svh flex-col justify-end overflow-hidden bg-surface-alt text-text-inverse" data-hero>
+<section class="relative isolate flex h-[calc(100svh-var(--announcement-height))] flex-col justify-end overflow-hidden bg-surface-alt text-text-inverse" data-hero>
   <div class="absolute inset-0 -z-10 overflow-hidden">
     {%- if video != blank -%}
       {%- if image != blank -%}

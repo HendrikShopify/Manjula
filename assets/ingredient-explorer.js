@@ -11,9 +11,9 @@
                                 widest visible name plus a gutter and inside the list's right edge. On keyboard focus
                                 it goes to the focused row.
    [data-ingredient-strip]      the photos as one column in list order ([data-ingredient-image], one per item; a hidden
-                                item hides its photo). It moves so the hovered row's photo fills the frame, blurred
-                                while it moves. Entering the list puts the photo in place at once. Reduced motion: no
-                                move, no blur.
+                                item hides its photo). It moves so the hovered row's photo fills the frame (no blur,
+                                Karishma 8 Dec). Entering the list puts the photo in place at once. Reduced motion: no
+                                move.
                                 The frame follows the hovered row when the page scrolls under a still pointer.
    [data-ingredient-more]       mobile "Show more", reveals rows beyond the first 8
    [data-ingredient-empty]      shown when no ingredient matches
@@ -23,7 +23,6 @@ const MOBILE_LIMIT = 8;
 // Same motion as the Timeline (timeline.js)
 const INGREDIENT_STRIP = { duration: 0.6, ease: 'power3.out' };
 const INGREDIENT_FOLLOW = { duration: 0.6, ease: 'power3' };
-const INGREDIENT_BLUR = '3px';
 
 class IngredientExplorer extends BaseComponent {
   init() {
@@ -200,15 +199,11 @@ class IngredientExplorer extends BaseComponent {
     const yPercent = (-index * 100) / visible.length;
     if (this.entering || this.reduced.matches) {
       gsap.killTweensOf(this.strip);
-      gsap.set(this.strip, { yPercent, filter: 'blur(0px)' });
+      gsap.set(this.strip, { yPercent });
       this.entering = false;
       return;
     }
     gsap.to(this.strip, { yPercent, ...INGREDIENT_STRIP, overwrite: true });
-    gsap
-      .timeline()
-      .to(this.strip, { filter: `blur(${INGREDIENT_BLUR})`, duration: INGREDIENT_STRIP.duration * 0.3, ease: 'power2.out' })
-      .to(this.strip, { filter: 'blur(0px)', duration: INGREDIENT_STRIP.duration * 0.7, ease: 'power2.out' });
   }
 }
 

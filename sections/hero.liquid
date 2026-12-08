@@ -16,7 +16,7 @@
     assign shown = section.settings.video
   endif
   if section.settings.height == 'screen'
-    assign height_class = 'h-[calc(100svh-var(--spacing)*14)] lg:h-[calc(100svh-var(--spacing)*13)]'
+    assign height_class = 'h-[calc(100svh-var(--announcement-height)-var(--spacing)*14)] lg:h-[calc(100svh-var(--announcement-height)-var(--spacing)*13)]'
     assign height_style = ''
   else
     assign height_class = 'h-(--hero-height-mobile) lg:h-(--hero-height)'
