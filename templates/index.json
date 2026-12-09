@@ -64,7 +64,7 @@
         "review_6"
       ],
       "settings": {
-        "video": "shopify://files/videos/sensitive-skin.mp4",
+        "image": "shopify://shop_images/ayurvedic-hair-oil.png",
         "heading": "High-performance oils rooted in Ayurveda,  made to support calmer skin and healthier hair growth.",
         "button_label": "Explore the essentials",
         "button_url": "shopify://products/essentials-set"
@@ -73,7 +73,6 @@
     "products": {
       "type": "featured-collection-tiles",
       "settings": {
-        "padding_top_desktop": "lg",
         "products": [
           "hair-oil",
           "face-oil",
@@ -82,7 +81,11 @@
         ],
         "show_heading": true,
         "eyebrow": "MANJULA Essentials",
-        "title": "We create thoughtful hair and skincare powered by nature. Our formulas bring together time-honoured ingredients and modern science to nourish your skin and strengthen your hair."
+        "title": "We create thoughtful hair and skincare powered by nature. Our formulas bring together time-honoured ingredients and modern science to nourish your skin and strengthen your hair.",
+        "padding_top_mobile": "lg",
+        "padding_top_desktop": "lg",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "formulas": {
@@ -94,7 +97,11 @@
         "image": "shopify://shop_images/mens-haircare.png",
         "image_small": "shopify://shop_images/olives-2.png",
         "button_label": "Explore the formulas",
-        "button_url": "shopify://pages/ingredients"
+        "button_url": "shopify://pages/ingredients",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "press": {
@@ -106,7 +113,11 @@
           "fashion",
           "s-magazine",
           "elle-magazine"
-        ]
+        ],
+        "padding_top_mobile": "none",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "founder": {
@@ -115,7 +126,13 @@
         "heading": "What we inherit, we transform. Generations of knowledge, reimagined into modern formulations. Your three-oil system made for every part of your body.",
         "video": "shopify://files/videos/D48F1185-6396-48FA-A98D-14EC3EB65F05 2.mov",
         "button_label": "About Manjula",
-        "button_url": "shopify://pages/about"
+        "button_url": "shopify://pages/about",
+        "aspect_ratio_mobile": "4:5",
+        "aspect_ratio_desktop": "16:9",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "experience": {
@@ -128,7 +145,11 @@
           "ranaa-hair2",
           "danny-body",
           "demi-essentials2"
-        ]
+        ],
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "bundle_offer": {
@@ -148,7 +169,11 @@
         "note_link_label": "Try all three mini oils in our Discovery Set.",
         "note_link_url": "shopify://products/discovery-set",
         "image_left": "shopify://shop_images/senstiive-skincare.png",
-        "image_right": "shopify://shop_images/hair-growth-oil.png"
+        "image_right": "shopify://shop_images/hair-growth-oil.png",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "none",
+        "padding_bottom_mobile": "lg",
+        "padding_bottom_desktop": "lg"
       }
     }
   },
