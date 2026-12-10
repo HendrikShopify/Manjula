@@ -64,7 +64,7 @@
         "review_6"
       ],
       "settings": {
-        "image": "shopify://shop_images/ayurvedic-hair-oil.png",
+        "video": "shopify://files/videos/sensitive-skin.mp4",
         "heading": "High-performance oils rooted in Ayurveda,  made to support calmer skin and healthier hair growth.",
         "button_label": "Explore the essentials",
         "button_url": "shopify://products/essentials-set"
@@ -124,7 +124,7 @@
       "type": "image-with-text-centered",
       "settings": {
         "heading": "What we inherit, we transform. Generations of knowledge, reimagined into modern formulations. Your three-oil system made for every part of your body.",
-        "video": "shopify://files/videos/D48F1185-6396-48FA-A98D-14EC3EB65F05 2.mov",
+        "video": "shopify://files/videos/1210.mp4",
         "button_label": "About Manjula",
         "button_url": "shopify://pages/about",
         "aspect_ratio_mobile": "4:5",
