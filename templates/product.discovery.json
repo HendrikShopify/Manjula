@@ -51,7 +51,11 @@
         "expert_image": "shopify://shop_images/PHOTO-2026-11-26-17-47-57_2.jpg",
         "expert_quote": "“As a pharmacist, I pay close attention to the ingredients in the products I use. I love that MANJULA's oils are made with ingredients that have been used in Ayurveda for generations. Since I started using them, my hair looks healthier, I've noticed fewer blemishes, and my skin feels more moisturized.”",
         "expert_name": "Dr. Anika Sharma",
-        "expert_role": "Ayurvedic Practitioner"
+        "expert_role": "Ayurvedic Practitioner",
+        "padding_top_mobile": "none",
+        "padding_top_desktop": "none",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "use_guide": {
@@ -77,7 +81,11 @@
         "note-2"
       ],
       "settings": {
-        "heading": "How to use the complete ritual"
+        "heading": "How to use the complete ritual",
+        "padding_top_mobile": "sm",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "sm",
+        "padding_bottom_desktop": "md"
       }
     },
     "ingredients": {
@@ -89,7 +97,11 @@
           "hair-oil",
           "body-oil"
         ],
-        "functions": "Brightens, Nourishes, Smoothes, Protects, Barrier support"
+        "functions": "Brightens, Nourishes, Smoothes, Protects, Barrier support",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "founder_note": {
@@ -98,7 +110,11 @@
         "image": "shopify://shop_images/subscription-founder.jpg",
         "label": "Founders Note",
         "text": "<p>So much of my self-care happens outside of a dedicated morning or evening routine. I'll oil my cuticles while I'm working, smooth oil in my hair to throw in a slick back, or dab a little oil onto my lips throughout the day. I never leave home without at least one of our minis in my bag.</p><p>This set was as much about creating something convenient as it was about giving people a way to get to know our products. I think there's something special about taking your time to understand each one and discover exactly where it belongs in your life.&nbsp;</p>",
-        "name": "Founder MANJULA"
+        "name": "",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "reviews": {
@@ -110,7 +126,11 @@
           "body-oil",
           "face-oil"
         ],
-        "recommend_label": "Would recommend this set."
+        "recommend_label": "Would recommend this set.",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "faq": {
@@ -118,7 +138,12 @@
       "disabled": true,
       "settings": {
         "image": "shopify://shop_images/contact-faq-smile.jpg",
-        "heading": "Questions\nand answers"
+        "heading": "Questions\nand answers",
+        "questions": [],
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "lg",
+        "padding_bottom_desktop": "lg"
       }
     }
   },
