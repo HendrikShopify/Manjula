@@ -17,7 +17,11 @@
         "expert_image": "shopify://shop_images/unnamed_736fffdb-27a7-4946-ab9c-72fc1d3b25d5.jpg",
         "expert_quote": "“I use their Face Oil in all my Gua Sha treatments to go deeper than surface level. It not only helps move the qi and blood flow, but  it also gives my clients a luminous glow and nourished skin.\"",
         "expert_name": "Jessica Waddell",
-        "expert_role": "Registered Acupuncturist"
+        "expert_role": "Registered Acupuncturist",
+        "padding_top_mobile": "none",
+        "padding_top_desktop": "none",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "use_guide": {
@@ -43,7 +47,11 @@
         "note-2"
       ],
       "settings": {
-        "heading": "How to Use"
+        "heading": "How to Use",
+        "padding_top_mobile": "sm",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "sm",
+        "padding_bottom_desktop": "md"
       }
     },
     "founder_note": {
@@ -52,7 +60,11 @@
         "image": "shopify://shop_images/subscription-founder.jpg",
         "label": "Founders Note",
         "text": "<p>I first learned about Gua Sha almost a decade ago, but it's only over the last six years that it's become part of my daily routine.&nbsp;</p><p>Between my TMJ and my tendency to wake up with a puffy face, I always notice a big difference when I go days or weeks without using my Gua Sha. After experimenting with different materials and shapes for ours, I found that stainless steel felt the best on my skin, and most beautifully complemented the properties of our Face Oil.&nbsp;</p><p>We wanted our tool to be effective enough without having to dedicate an enormous amount of time daily to notice that it's working. Most mornings, all I have is a few minutes, and that's usually more than enough.</p>",
-        "name": "Founder MANJULA"
+        "name": "",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "reviews": {
@@ -60,7 +72,11 @@
       "settings": {
         "heading": "Customer reviews",
         "review_products": [],
-        "recommend_label": "Would recommend this gua sha."
+        "recommend_label": "Would recommend this gua sha.",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "faq": {
@@ -68,7 +84,12 @@
       "disabled": true,
       "settings": {
         "image": "shopify://shop_images/contact-faq-smile.jpg",
-        "heading": "Questions\nand answers"
+        "heading": "Questions\nand answers",
+        "questions": [],
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "lg",
+        "padding_bottom_desktop": "lg"
       }
     }
   },
