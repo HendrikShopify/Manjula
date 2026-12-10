@@ -51,7 +51,11 @@
         "expert_image": "shopify://shop_images/PHOTO-2026-11-26-17-47-57_2.jpg",
         "expert_quote": "“As a pharmacist, I pay close attention to the ingredients in the products I use. I love that MANJULA's oils are made with ingredients that have been used in Ayurveda for generations. Since I started using them, my hair looks healthier, I’ve noticed fewer blemishes, and my skin feels more moisturized.\"",
         "expert_name": "Chhaya Tailor",
-        "expert_role": "Pharmacist"
+        "expert_role": "Pharmacist",
+        "padding_top_mobile": "none",
+        "padding_top_desktop": "none",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "use_guide": {
@@ -77,7 +81,11 @@
         "note-2"
       ],
       "settings": {
-        "heading": "How to use the complete ritual"
+        "heading": "How to use the complete ritual",
+        "padding_top_mobile": "sm",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "sm",
+        "padding_bottom_desktop": "md"
       }
     },
     "ingredients": {
@@ -89,7 +97,11 @@
           "hair-oil",
           "body-oil"
         ],
-        "functions": "Brightens, Nourishes, Smoothes, Protects, Barrier support"
+        "functions": "Brightens, Nourishes, Smoothes, Protects, Barrier support",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "founder_note": {
@@ -98,7 +110,11 @@
         "image": "shopify://shop_images/subscription-founder.jpg",
         "label": "Founders Note",
         "text": "<p>I wanted to create a comprehensive routine that gave me everything I needed. These three oils have become such an intuitive part of my life and everyone I've been able to share them with.&nbsp;</p><p>I love use them interchangeably, I'm always adapting them to what my body needs and experimenting with new routines.</p><p>It's always been my goal and vision create a ritual that feels freeing with fewer products that can do so much more for you.</p>",
-        "name": "Founder MANJULA"
+        "name": "",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "reviews": {
@@ -106,7 +122,11 @@
       "settings": {
         "heading": "Customer reviews",
         "review_products": [],
-        "recommend_label": "Would recommend this set."
+        "recommend_label": "Would recommend this set.",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "faq": {
@@ -114,7 +134,12 @@
       "disabled": true,
       "settings": {
         "image": "shopify://shop_images/contact-faq-smile.jpg",
-        "heading": "Questions\nand answers"
+        "heading": "Questions\nand answers",
+        "questions": [],
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "lg",
+        "padding_bottom_desktop": "lg"
       }
     }
   },
