@@ -15,7 +15,11 @@
         "heading": "Where Ayurveda Meets Science",
         "image": "shopify://shop_images/science-ingredients.png",
         "detail_image": "shopify://shop_images/glowing-face-oil.png",
-        "text": "<p>Ayurveda approaches the body as an interconnected system, recognizing that our needs are constantly changing. Dryness, inflammation, sensitivity and changes in our skin and hair are signals and ways your body speaks to you.&nbsp;</p><p>Our approach brings this understanding into conversation with modern cosmetic science. We study the properties of traditional Ayurvedic ingredients and formulations, including how they blend together, how they can balance each other, and the best concentrations to use for the safest, most effective results.</p>"
+        "text": "<p>Ayurveda approaches the body as an interconnected system, recognizing that our needs are constantly changing. Dryness, inflammation, sensitivity and changes in our skin and hair are signals and ways your body speaks to you.&nbsp;</p><p>Our approach brings this understanding into conversation with modern cosmetic science. We study the properties of traditional Ayurvedic ingredients and formulations, including how they blend together, how they can balance each other, and the best concentrations to use for the safest, most effective results.</p>",
+        "padding_top_mobile": "sm",
+        "padding_top_desktop": "sm",
+        "padding_bottom_mobile": "sm",
+        "padding_bottom_desktop": "sm"
       }
     },
     "concerns": {
@@ -145,7 +149,11 @@
         "concern_kyGBxc"
       ],
       "settings": {
-        "heading": "Most skin and hair problems start in the same place."
+        "heading": "Most skin and hair problems start in the same place.",
+        "padding_top_mobile": "lg",
+        "padding_top_desktop": "sm",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "sm"
       }
     },
     "formulate": {
@@ -206,16 +214,24 @@
         "image": "shopify://shop_images/glow-body-oil.png",
         "image_mobile": "shopify://shop_images/olives-2.png",
         "heading": "How We Formulate",
-        "text": "Our formulations begin with understanding a specific problem or condition, and finding the elements that help bring them back into balance. We develop everything through the combined knowledge of our in-house Ayurvedic practitioner and our trusted cosmetic chemists. Each formula considers botanical functionality, composition, practical compatibility and sensory experience.\nEvery ingredient has a purpose, and each one complements the other."
+        "text": "Our formulations begin with understanding a specific problem or condition, and finding the elements that help bring them back into balance. We develop everything through the combined knowledge of our in-house Ayurvedic practitioner and our trusted cosmetic chemists. Each formula considers botanical functionality, composition, practical compatibility and sensory experience.\nEvery ingredient has a purpose, and each one complements the other.",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "approach": {
       "type": "approach",
       "settings": {
         "label": "MANJULA’s approach",
-        "text": "Your body has its own rhythm. Rather than asking it to conform to a complicated routine, we formulate with its natural functions. Our approach to self-care is adaptive, multifunctional and rooted in an understanding that intention and consistency is essential meaningful results.",
+        "text": "Your body has its own rhythm. Rather than asking it to conform to a complicated routine, we formulate with its natural functions. Our approach to self-care is adaptive to your body and rooted in an understanding that intention and consistency is essential for meaningful results.",
         "image": "shopify://shop_images/ex-1.png",
-        "mobile_image": "shopify://shop_images/glow-body-oil.png"
+        "mobile_image": "shopify://shop_images/glow-body-oil.png",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "sm"
       }
     },
     "ritual": {
@@ -226,7 +242,11 @@
         "heading": "The Power of Ritual",
         "text": "<p>In Ayurveda, the way an oil is applied is as much a part of the practice as the oil itself. From traditional head massage to Abhyanga, the application of oil encourages us to become more attentive to our bodies and their changing needs.</p><p>Skin renews itself over weeks, while hair grows in cycles that span months. Meaningful changes require time and consistency.</p><p>In our family, oiling was never reserved for moments when something needed correcting. It was an ongoing practice, something we returned to instinctively. It's an understanding that continues to inform the way we formulate today.</p>",
         "button_label": "About Manjula",
-        "button_link": "/pages/about"
+        "button_link": "/pages/about",
+        "padding_top_mobile": "none",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "botanical_farm": {
@@ -246,7 +266,11 @@
           "hair-oil",
           "body-oil"
         ],
-        "functions": "Brightens, Nourishes, Smoothes, Protects, Barrier support"
+        "functions": "Brightens, Nourishes, Smoothes, Protects, Barrier support",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     }
   },
