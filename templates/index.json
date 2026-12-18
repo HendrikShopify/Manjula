@@ -16,42 +16,42 @@
           "type": "review",
           "settings": {
             "quote": "A game changer for my KP",
-            "name": "Jen"
+            "name": "Jen C."
           }
         },
         "review_2": {
           "type": "review",
           "settings": {
-            "quote": "So obsessed with this oil",
-            "name": "KA"
+            "quote": "The only oil that helped my hypothyroidism hair loss",
+            "name": "Masooma A."
           }
         },
         "review_3": {
           "type": "review",
           "settings": {
-            "quote": "Insane results",
+            "quote": "The face oil faded my scars",
             "name": "Ria S."
-          }
-        },
-        "review_4": {
-          "type": "review",
-          "settings": {
-            "quote": "I tell everyone it fixed my curls",
-            "name": "Elham M."
           }
         },
         "review_5": {
           "type": "review",
           "settings": {
-            "quote": "Beyond love",
-            "name": "Cynthia L."
+            "quote": "It's an oil that doesn't break me out or cause build up",
+            "name": "Dominique B."
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "quote": "This face oil got rid of dark spots I've had for months",
+            "name": "Yara L."
           }
         },
         "review_6": {
           "type": "review",
           "settings": {
-            "quote": "Love a multi-purpose oil!",
-            "name": "Denise"
+            "quote": "My stretch marks from being pregnant are almost non-existent now",
+            "name": "Meesha M."
           }
         }
       },
@@ -59,8 +59,8 @@
         "review_1",
         "review_2",
         "review_3",
-        "review_4",
         "review_5",
+        "review_4",
         "review_6"
       ],
       "settings": {
