@@ -13,6 +13,18 @@
   "sections": {
     "announcement_bar": {
       "type": "announcement-bar",
+      "blocks": {
+        "message_a9hffX": {
+          "type": "message",
+          "settings": {
+            "text": "Free standard shipping on North American orders above $100",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "message_a9hffX"
+      ],
       "settings": {
         "interval": 4
       }
