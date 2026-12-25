@@ -134,7 +134,7 @@
       },
       "delivery_estimate": "Estimated delivery: {{ date }}",
       "ritual": {
-        "tier": "Add a second oil and get a free mini with your purchase",
+        "tier": "Add a second oil and receive a complimentary mini with your order.",
         "unlocked": "Free {{ size }} {{ name }} mini unlocked",
         "free_mini": "Free mini",
         "add_oil": "Add a second oil",
