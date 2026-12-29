@@ -260,6 +260,25 @@
         "padding_bottom_mobile": "lg",
         "padding_bottom_desktop": "lg"
       }
+    },
+    "featured_collection_tiles_BMy87k": {
+      "type": "featured-collection-tiles",
+      "name": "Product tiles",
+      "settings": {
+        "products": [
+          "face-oil",
+          "body-oil",
+          "discovery-set",
+          "essentials-set"
+        ],
+        "show_heading": true,
+        "eyebrow": "Build Your Routine",
+        "title": "The same consideration we give to your scalp, we give to the rest of your body. Complete your personal self-care system and create a ritual that's uniquely yours.",
+        "padding_top_mobile": "lg",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
+      }
     }
   },
   "order": [
@@ -271,6 +290,7 @@
     "comparison",
     "reviews",
     "founder_note",
-    "faq"
+    "faq",
+    "featured_collection_tiles_BMy87k"
   ]
 }
