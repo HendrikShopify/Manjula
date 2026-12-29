@@ -145,6 +145,25 @@
         "padding_bottom_mobile": "lg",
         "padding_bottom_desktop": "lg"
       }
+    },
+    "featured_collection_tiles_NqrjPf": {
+      "type": "featured-collection-tiles",
+      "name": "Product tiles",
+      "settings": {
+        "products": [
+          "face-oil",
+          "hair-oil",
+          "body-oil",
+          "essentials-set"
+        ],
+        "show_heading": true,
+        "eyebrow": "Build Your Routine",
+        "title": "The things you discover in small doses often become the things you can't imagine living without. Complete your personal self-care system and create a ritual that's uniquely yours.",
+        "padding_top_mobile": "lg",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
+      }
     }
   },
   "order": [
@@ -153,6 +172,7 @@
     "ingredients",
     "founder_note",
     "reviews",
-    "faq"
+    "faq",
+    "featured_collection_tiles_NqrjPf"
   ]
 }
