@@ -141,6 +141,25 @@
         "padding_bottom_mobile": "lg",
         "padding_bottom_desktop": "lg"
       }
+    },
+    "featured_collection_tiles_br96xG": {
+      "type": "featured-collection-tiles",
+      "name": "Product tiles",
+      "settings": {
+        "products": [
+          "discovery-set",
+          "gua-sha",
+          "hair-oil",
+          "body-oil"
+        ],
+        "show_heading": true,
+        "eyebrow": "Build Your Routine",
+        "title": "At home, away, or in the few minutes you have to yourself, we've designed our collection to holistically complement the way you live.",
+        "padding_top_mobile": "lg",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
+      }
     }
   },
   "order": [
@@ -149,6 +168,7 @@
     "ingredients",
     "founder_note",
     "reviews",
-    "faq"
+    "faq",
+    "featured_collection_tiles_br96xG"
   ]
 }
