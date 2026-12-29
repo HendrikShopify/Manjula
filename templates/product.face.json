@@ -226,6 +226,25 @@
         "padding_bottom_mobile": "lg",
         "padding_bottom_desktop": "lg"
       }
+    },
+    "featured_collection_tiles_r3MDJ9": {
+      "type": "featured-collection-tiles",
+      "name": "Product tiles",
+      "settings": {
+        "products": [
+          "gua-sha",
+          "hair-oil",
+          "body-oil",
+          "essentials-set"
+        ],
+        "show_heading": true,
+        "eyebrow": "Build Your Routine",
+        "title": "The care we give to our skin shouldn't end at our face. Bring the same attention to your body, scalp and hair. Complete your personal self-care system and create a ritual that's uniquely yours.",
+        "padding_top_mobile": "lg",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
+      }
     }
   },
   "order": [
@@ -236,6 +255,7 @@
     "ingredients",
     "reviews",
     "founder_note",
-    "faq"
+    "faq",
+    "featured_collection_tiles_r3MDJ9"
   ]
 }
