@@ -91,6 +91,25 @@
         "padding_bottom_mobile": "lg",
         "padding_bottom_desktop": "lg"
       }
+    },
+    "featured_collection_tiles_myRiiV": {
+      "type": "featured-collection-tiles",
+      "name": "Product tiles",
+      "settings": {
+        "products": [
+          "face-oil",
+          "hair-oil",
+          "body-oil",
+          "essentials-set"
+        ],
+        "show_heading": true,
+        "eyebrow": "Build Your Routine",
+        "title": "In Ayurveda, the way we apply our oils is just as important as the oils themselves. Explore our formulations for the face, scalp and body, each designed to lend itself to the practice of massage.",
+        "padding_top_mobile": "lg",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
+      }
     }
   },
   "order": [
@@ -98,6 +117,7 @@
     "use_guide",
     "founder_note",
     "reviews",
-    "faq"
+    "faq",
+    "featured_collection_tiles_myRiiV"
   ]
 }
