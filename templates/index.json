@@ -135,23 +135,6 @@
         "padding_bottom_desktop": "md"
       }
     },
-    "experience": {
-      "type": "ugc-slider",
-      "settings": {
-        "title": "MANJULA, On You",
-        "items": [
-          "hameem-face",
-          "hair-essentials",
-          "ranaa-hair2",
-          "danny-body",
-          "demi-essentials2"
-        ],
-        "padding_top_mobile": "md",
-        "padding_top_desktop": "md",
-        "padding_bottom_mobile": "md",
-        "padding_bottom_desktop": "md"
-      }
-    },
     "concerns_iykJiy": {
       "type": "concerns",
       "blocks": {
@@ -212,6 +195,23 @@
         "padding_bottom_desktop": "sm"
       }
     },
+    "experience": {
+      "type": "ugc-slider",
+      "settings": {
+        "title": "MANJULA, On You",
+        "items": [
+          "hameem-face",
+          "hair-essentials",
+          "ranaa-hair2",
+          "danny-body",
+          "demi-essentials2"
+        ],
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
+      }
+    },
     "bundle_offer": {
       "type": "bundle-offer",
       "settings": {
@@ -240,11 +240,11 @@
   "order": [
     "hero",
     "products",
-    "formulas",
+    "concerns_iykJiy",
     "press",
     "founder",
+    "formulas",
     "experience",
-    "concerns_iykJiy",
     "bundle_offer"
   ]
 }
