@@ -88,53 +88,6 @@
         "padding_bottom_desktop": "md"
       }
     },
-    "formulas": {
-      "type": "image-with-text-gallery",
-      "settings": {
-        "eyebrow": "Formulation Philosophy",
-        "heading": "The science of Ayurveda, refined for you.",
-        "text": "<p>Each MANJULA oil draws from a classical Ayurvedic formulation, distilling generations of knowledge into every bottle. We carefully study the properties of each botanical we use, and the needs of the bodies they're made for. Every detail, from texture and absorption to safety and efficacy, informs how our ingredients are chosen and blended together. Our belief is that each ingredient should either balance or enhance another. If it doesn’t, we keep refining until it does.</p>",
-        "image": "shopify://shop_images/soft-skin-body-oil_fd8beeb8-3c8c-4415-9dd9-1b63b68684a9.png",
-        "image_small": "shopify://shop_images/olives-2.png",
-        "button_label": "Explore the formulas",
-        "button_url": "shopify://pages/ingredients",
-        "padding_top_mobile": "md",
-        "padding_top_desktop": "md",
-        "padding_bottom_mobile": "md",
-        "padding_bottom_desktop": "md"
-      }
-    },
-    "press": {
-      "type": "press",
-      "settings": {
-        "items": [
-          "vogue-business1",
-          "coveteur",
-          "fashion",
-          "s-magazine",
-          "elle-magazine"
-        ],
-        "padding_top_mobile": "none",
-        "padding_top_desktop": "md",
-        "padding_bottom_mobile": "md",
-        "padding_bottom_desktop": "md"
-      }
-    },
-    "founder": {
-      "type": "image-with-text-centered",
-      "settings": {
-        "heading": "What we inherit, we transform. Generations of knowledge, reimagined into modern formulations. Your three-oil system made for every part of your body.",
-        "video": "shopify://files/videos/1210(1).mp4",
-        "button_label": "About Manjula",
-        "button_url": "shopify://pages/about",
-        "aspect_ratio_mobile": "4:5",
-        "aspect_ratio_desktop": "16:9",
-        "padding_top_mobile": "md",
-        "padding_top_desktop": "md",
-        "padding_bottom_mobile": "md",
-        "padding_bottom_desktop": "md"
-      }
-    },
     "concerns_iykJiy": {
       "type": "concerns",
       "blocks": {
@@ -143,7 +96,7 @@
           "settings": {
             "title": "Hair Shedding + Thinning",
             "image": "shopify://shop_images/Screenshot_2026-12-31_at_12.23.13_PM.png",
-            "lead": "Hair grows in cycles which can be influenced by genetics, hormonal fluctuations, stress and nutritional changes, affecting hair density and the rate we shed. Our Hair Oil combines Amla, Bhringraj, Rosemary and Fenugreek with 10 potent botanicals to soothe the scalp and strengthen follicles against breakage or miniaturization.",
+            "lead": "Hair grows in cycles which can be influenced by genetics, hormonal fluctuations, stress and nutritional changes, affecting hair density and the rate we shed. Our Hair Oil combines Amla, Bhringraj, Rosemary and Fenugreek with 10 potent botanicals to soothe the scalp and strengthen follicles against breakage and miniaturization.",
             "point_1_label": "",
             "point_1_text": "",
             "point_2_label": "",
@@ -193,6 +146,53 @@
         "padding_top_desktop": "sm",
         "padding_bottom_mobile": "md",
         "padding_bottom_desktop": "sm"
+      }
+    },
+    "press": {
+      "type": "press",
+      "settings": {
+        "items": [
+          "vogue-business1",
+          "coveteur",
+          "fashion",
+          "s-magazine",
+          "elle-magazine"
+        ],
+        "padding_top_mobile": "none",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
+      }
+    },
+    "founder": {
+      "type": "image-with-text-centered",
+      "settings": {
+        "heading": "What we inherit, we transform. Generations of knowledge, reimagined into modern formulations. Your three-oil system made for every part of your body.",
+        "video": "shopify://files/videos/1210(1).mp4",
+        "button_label": "About Manjula",
+        "button_url": "shopify://pages/about",
+        "aspect_ratio_mobile": "4:5",
+        "aspect_ratio_desktop": "16:9",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
+      }
+    },
+    "formulas": {
+      "type": "image-with-text-gallery",
+      "settings": {
+        "eyebrow": "Formulation Philosophy",
+        "heading": "The science of Ayurveda, refined for you.",
+        "text": "<p>Each MANJULA oil draws from a classical Ayurvedic formulation, distilling generations of knowledge into every bottle. We carefully study the properties of each botanical we use, and the needs of the bodies they're made for. Every detail, from texture and absorption to safety and efficacy, informs how our ingredients are chosen and blended together. Our belief is that each ingredient should either balance or enhance another. If it doesn’t, we keep refining until it does.</p>",
+        "image": "shopify://shop_images/soft-skin-body-oil_fd8beeb8-3c8c-4415-9dd9-1b63b68684a9.png",
+        "image_small": "shopify://shop_images/olives-2.png",
+        "button_label": "Explore the formulas",
+        "button_url": "shopify://pages/ingredients",
+        "padding_top_mobile": "md",
+        "padding_top_desktop": "md",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "md"
       }
     },
     "experience": {
