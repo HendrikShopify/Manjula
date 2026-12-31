@@ -152,6 +152,66 @@
         "padding_bottom_desktop": "md"
       }
     },
+    "concerns_iykJiy": {
+      "type": "concerns",
+      "blocks": {
+        "concern_BhMN7V": {
+          "type": "concern",
+          "settings": {
+            "title": "Hair Shedding + Thinning",
+            "image": "shopify://shop_images/Screenshot_2026-12-31_at_12.23.13_PM.png",
+            "lead": "Hair grows in cycles which can be influenced by genetics, hormonal fluctuations, stress and nutritional changes, affecting hair density and the rate we shed. Our Hair Oil combines Amla, Bhringraj, Rosemary and Fenugreek to soothe the scalp and strengthen follicles against breakage and miniaturization.",
+            "point_1_label": "",
+            "point_1_text": "",
+            "point_2_label": "",
+            "point_2_text": "",
+            "point_3_label": "",
+            "point_3_text": ""
+          }
+        },
+        "concern_j6VD34": {
+          "type": "concern",
+          "settings": {
+            "title": "Breakouts + Sensitivity",
+            "image": "shopify://shop_images/IMG_8309.jpg",
+            "lead": "Blemish-prone skin isn't necessarily well-moisturized skin. Excess sebum, congestion and inflammation can coexist with dryness and a compromised skin barrier. Our Face Oil combines non-comedogenic plant oils with Saffron, Turmeric, Manjistha and Licorice Root to calm sensitivity, brighten dark spots and repair the skin barrier, without a greasy finish.",
+            "point_1_label": "",
+            "point_1_text": "",
+            "point_2_label": "",
+            "point_2_text": "",
+            "point_3_label": "",
+            "point_3_text": ""
+          }
+        },
+        "concern_kYj4J6": {
+          "type": "concern",
+          "settings": {
+            "title": "Dryness + Irritation",
+            "image": "shopify://shop_images/IMG_8298.png",
+            "lead": "When the skin's protective lipid barrier is compromised, moisture escapes more easily, leaving the skin feeling tight, rough and vulnerable to irritation. Our Body Oil combines 6 nutrient-rich plant oils with Licorice Root, Ashwagandha and Shatavari. Restoring softness, retaining moisture, while soothing sensitive and eczema-prone skin.",
+            "point_1_label": "",
+            "point_1_text": "",
+            "point_2_label": "",
+            "point_2_text": "",
+            "point_3_label": "",
+            "point_3_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "concern_BhMN7V",
+        "concern_j6VD34",
+        "concern_kYj4J6"
+      ],
+      "name": "Concerns",
+      "settings": {
+        "heading": "Understanding your root causes.",
+        "padding_top_mobile": "lg",
+        "padding_top_desktop": "sm",
+        "padding_bottom_mobile": "md",
+        "padding_bottom_desktop": "sm"
+      }
+    },
     "bundle_offer": {
       "type": "bundle-offer",
       "settings": {
@@ -184,6 +244,7 @@
     "press",
     "founder",
     "experience",
+    "concerns_iykJiy",
     "bundle_offer"
   ]
 }
